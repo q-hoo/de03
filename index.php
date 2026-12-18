@@ -25,7 +25,10 @@ try {
     <h1>Website Bookstore - Nguyễn Hữu Quốc</h1>
     <div id="container">
         <?php
-		$sql = "select * from sach ";
+		$sql = "SELECT book_id AS masach,
+               book_name AS tensach,
+               img AS hinh
+        FROM book";
 		$stm = $obj->prepare($sql);
 		$stm->execute();
 		$data = $stm->fetchAll(PDO::FETCH_ASSOC);
