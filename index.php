@@ -12,19 +12,20 @@ try {
 }
 ?>
 <!DOCTYPE html
-    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-    <link href="css/style.css" rel="stylesheet" type="text/css" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Bookstore - Danh sách sách</title>
+	<link href="css/style.css" rel="stylesheet" type="text/css" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>Bookstore - Danh sách sách</title>
 </head>
 
 <body>
-    <h1>Website Bookstore - Nguyễn Hữu Quốc</h1>
-    <div id="container">
-        <?php
+	<h1>Website Bookstore - Nguyễn Hữu Quốc</h1>
+	<h2>XIN CHAO</h2>
+	<div id="container">
+		<?php
 		$sql = "SELECT book_id AS masach,
                book_name AS tensach,
                img AS hinh
@@ -34,18 +35,18 @@ try {
 		$data = $stm->fetchAll(PDO::FETCH_ASSOC);
 		foreach ($data as $book) {
 		?>
-        <div class="book">
-            Mã sách: <?php echo $book["masach"]; ?><br>
-            Tên sách: <?php echo $book["tensach"]; ?><br>
-            <img src="image_data/<?php echo $book["hinh"]; ?>" />
-        </div>
-        <?php
+			<div class="book">
+				Mã sách: <?php echo $book["masach"]; ?><br>
+				Tên sách: <?php echo $book["tensach"]; ?><br>
+				<img src="image_data/<?php echo $book["hinh"]; ?>" />
+			</div>
+		<?php
 
 		}
 
 
 		?>
-    </div>
+	</div>
 </body>
 
 </html>
