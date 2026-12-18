@@ -1,0 +1,52 @@
+name: Bookstore CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: |
+          php -l index.php
+          php -l config.php
+
+      - name: Prepare website
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          mkdir deploy
+          cp -r index.php css image_data deploy/
+          php <<'PHP'
+          <?php
+          $password = getenv('DB_PASSWORD');
+          if (!$password) exit(1);
+          $config = "<?php\n";
+          $config .= "define('HOST', 'sql213.infinityfree.com');\n";
+          $config .= "define('DATABASE', 'if0_43664376_bookstore');\n";
+          $config .= "define('USERNAME', 'if0_43664376');\n";
+          $config .= "define('PASSWORD', " . var_export($password, true) . ");\n";
+          file_put_contents('deploy/config.php', $config);
+          PHP
+          php -l deploy/config.php
+
+      - name: Deploy to InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./deploy/
+          server-dir: /de03.free.nf/htdocs/
