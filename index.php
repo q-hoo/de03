@@ -22,6 +22,7 @@ try {
 </head>
 
 <body>
+    <h1>Website Bookstore - Nguyễn Hữu Quốc</h1>
     <div id="container">
         <?php
 		$sql = "select * from sach ";
