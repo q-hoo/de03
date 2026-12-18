@@ -3,7 +3,7 @@ services:
     build: .
     image: huquoc/bookstore:latest
     ports:
-      - "8080:80"
+      - "8008:80"
     environment:
       DB_PASSWORD: "123456"
     depends_on:
